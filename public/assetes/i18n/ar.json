@@ -1,0 +1,43 @@
+{
+  "login": {
+    "title": "تسجيل الدخول إلى Router Posts",
+    "subtitle": "قم بتسجيل الدخول واستكمل تجربتك",
+    "emailOrUsername": "البريد الإلكتروني أو اسم المستخدم",
+    "password": "كلمة المرور",
+    "loginButton": "تسجيل الدخول",
+    "createAccount": "إنشاء حساب جديد",
+    "errors": {
+      "loginRequired": "البريد الإلكتروني أو اسم المستخدم مطلوب.",
+      "loginMinLength": "يجب أن يكون على الأقل 3 أحرف.",
+      "passwordRequired": "كلمة المرور مطلوبة.",
+      "passwordPattern": "يجب أن تحتوي على 8 أحرف على الأقل، بما في ذلك حرف كبير وصغير ورقم ورمز خاص."
+    }
+  },
+  "register": {
+    "title": "إنشاء حساب جديد",
+    "subtitle": "الأمر سريع وسهل",
+    "fullName": "الاسم بالكامل",
+    "userName": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "gender": "النوع",
+    "male": "ذكر",
+    "female": "أنثى",
+    "dateOfBirth": "اختر التاريخ",
+    "password": "كلمة المرور",
+    "rePassword": "تأكيد كلمة المرور",
+    "createAccount": "إنشاء حساب جديد",
+    "haveAccount": "لدي حساب بالفعل",
+    "errors": {
+      "nameRequired": "الاسم بالكامل مطلوب",
+      "nameMinLength": "يجب ألا يقل الاسم عن 3 أحرف",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+      "genderRequired": "النوع مطلوب",
+      "dateRequired": "تاريخ الميلاد مطلوب",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordPattern": "يجب أن تحتوي على 8 أحرف على الأقل مع حرف كبير وصغير ورقم ورمز",
+      "rePasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين"
+    }
+  }
+}

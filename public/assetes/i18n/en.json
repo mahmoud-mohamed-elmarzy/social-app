@@ -1,0 +1,43 @@
+{
+  "login": {
+    "title": "Login to Router Posts",
+    "subtitle": "Login and continue your social",
+    "emailOrUsername": "Email or Username",
+    "password": "Password",
+    "loginButton": "Login",
+    "createAccount": "Create New Account",
+    "errors": {
+      "loginRequired": "Email or username is required.",
+      "loginMinLength": "Must be at least 3 characters.",
+      "passwordRequired": "Password is required.",
+      "passwordPattern": "Must contain at least 8 characters, including uppercase, lowercase, number, and special character."
+    }
+  },
+  "register": {
+    "title": "Create a New Account",
+    "subtitle": "It is quick and easy",
+    "fullName": "Full Name",
+    "userName": "User Name",
+    "email": "Email Address",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "dateOfBirth": "Select Date",
+    "password": "Password",
+    "rePassword": "Confirm Password",
+    "createAccount": "Create New Account",
+    "haveAccount": "I have already an account",
+    "errors": {
+      "nameRequired": "Full Name is required.",
+      "nameMinLength": "Name must be at least 3 characters.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "genderRequired": "Gender is required.",
+      "dateRequired": "Date of birth is required.",
+      "passwordRequired": "Password is required.",
+      "passwordPattern": "Must contain at least 8 characters, including uppercase, lowercase, number, and special character.",
+      "rePasswordRequired": "Confirm password is required.",
+      "passwordMismatch": "Passwords do not match."
+    }
+  }
+}

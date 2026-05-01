@@ -1,0 +1,5 @@
+<div class="flex item-center py-2 gap-3">
+  <button (click)='change("en")' [class.bg-sky-700]="translateService.getCurrentLang()==='en'" class="bg-gray-200 text-white px-2 py-0.5 border  rounded cursor-pointer">EN</button>
+  <span>/</span>
+  <button (click)='change("ar")' [class.bg-sky-700]="translateService.getCurrentLang()==='ar'" class="bg-gray-200 text-white px-2 py-0.5 border  rounded cursor-pointer">AR</button>
+</div>

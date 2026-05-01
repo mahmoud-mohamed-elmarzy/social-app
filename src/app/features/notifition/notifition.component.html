@@ -1,0 +1,28 @@
+<div class="h-15"></div>
+
+<div class="">
+  @for (item of notificationList; track item._id) {
+  <div class="container m-auto">
+    <div class="w-1/2 bg-sky-100 flex justify-center items-center">
+      <div (click)="markAsRead(item._id)" [class.bg-blue-50]="!item.isRead"
+        class="flex items-start gap-3 px-4 py-3 hover:bg-slate-50 cursor-pointer transition-colors border-b border-slate-50 last:border-0">
+        <img [src]="item.actor.photo" class="w-9 h-9 rounded-full object-cover border border-slate-200">
+        <div class="flex-1">
+          <p class="text-[12px] text-slate-800 leading-tight">
+            <span class="font-bold">{{ item.actor.name }}</span>
+            commented on your post.
+          </p>
+          <span class="text-[10px] text-slate-400">{{ item.createdAt | date:'shortTime' }}</span>
+        </div>
+        @if(!item.isRead) {
+        <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+        }
+      </div>
+    </div>
+  </div>
+  } @empty {
+  <div class="flex justify-center items-center text-center bg-sky-100 min-h-screen text-slate-400 text-sm">
+    <p class="w-1/2 bg-gray-900 p-3 rounded">No new notifications</p>
+  </div>
+  }
+</div>

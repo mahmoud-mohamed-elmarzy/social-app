@@ -1,0 +1,156 @@
+<main class="bg-gray-200">
+  <section class="flex justify-center items-center min-h-screen">
+    <div class="container bg-white max-w-5xl p-4 rounded-xl border border-sky-200">
+
+      <h1 class="text-2xl">{{ 'register.title' | translate }}</h1>
+      <p class="text-gray-700">{{ 'register.subtitle' | translate }}</p>
+
+      <form [formGroup]="registerForm" (ngSubmit)="submitForm()" class="grid gap-y-4">
+
+        <!-- name -->
+        <div class="relative">
+          <input type="text" formControlName="name"
+            [class]="{
+              'border-green-700':registerForm.get('name')?.valid,
+              'border-red-700':registerForm.get('name')?.invalid && registerForm.get('name')?.touched
+            }"
+            placeholder="{{ 'register.fullName' | translate }}"
+            class="block w-full pt-4 pb-2 px-2 peer" />
+
+          <label>{{ 'register.fullName' | translate }}</label>
+        </div>
+
+        @if(registerForm.get("name")?.invalid && registerForm.get("name")?.touched){
+          <ul>
+            @if(registerForm.get("name")?.hasError("required")){
+              <li>{{ 'register.errors.nameRequired' | translate }}</li>
+            }
+            @else if(registerForm.get("name")?.hasError("minlength")){
+              <li>{{ 'register.errors.nameMinLength' | translate }}</li>
+            }
+          </ul>
+        }
+
+        <!-- username -->
+        <div class="relative">
+          <input type="text" formControlName="username"
+            placeholder="{{ 'register.userName' | translate }}"
+            class="block w-full pt-4 pb-2 px-2 peer" />
+          <label>{{ 'register.userName' | translate }}</label>
+        </div>
+
+        <!-- email -->
+        <div class="relative">
+          <input type="text" formControlName="email"
+            placeholder="{{ 'register.email' | translate }}"
+            [class]="{
+              'border-green-700':registerForm.get('email')?.valid,
+              'border-red-700':registerForm.get('email')?.invalid && registerForm.get('email')?.touched
+            }"
+            class="block w-full pt-4 pb-2 px-2 peer" />
+
+          <label>{{ 'register.email' | translate }}</label>
+        </div>
+
+        @if(registerForm.get("email")?.invalid && registerForm.get("email")?.touched){
+          <ul>
+            @if(registerForm.get("email")?.hasError("required")){
+              <li>{{ 'register.errors.emailRequired' | translate }}</li>
+            }
+            @else if(registerForm.get("email")?.hasError("email")){
+              <li>{{ 'register.errors.emailInvalid' | translate }}</li>
+            }
+          </ul>
+        }
+
+        <!-- gender -->
+        <div class="relative">
+          <select formControlName="gender"
+            class="block w-full pt-4 pb-2 px-2">
+            <option value="male">{{ 'register.male' | translate }}</option>
+            <option value="female">{{ 'register.female' | translate }}</option>
+          </select>
+
+          <label>{{ 'register.gender' | translate }}</label>
+        </div>
+
+        @if(registerForm.get("gender")?.invalid && registerForm.get("gender")?.touched){
+          <li>{{ 'register.errors.genderRequired' | translate }}</li>
+        }
+
+        <!-- date -->
+        <div class="relative">
+          <input type="date" formControlName="dateOfBirth"
+            class="block w-full pt-4 pb-2 px-2" />
+          <label>{{ 'register.dateOfBirth' | translate }}</label>
+        </div>
+
+        @if(registerForm.get("dateOfBirth")?.invalid && registerForm.get("dateOfBirth")?.touched){
+          <li>{{ 'register.errors.dateRequired' | translate }}</li>
+        }
+
+        <!-- password -->
+        <div class="relative">
+          <input #pass type="password" formControlName="password"
+            placeholder="{{ 'register.password' | translate }}"
+            class="block w-full pt-4 pb-2 px-2" />
+
+          <label>{{ 'register.password' | translate }}</label>
+
+          <span (click)="showpassWord(pass)">👁</span>
+        </div>
+
+        @if(registerForm.get("password")?.invalid && registerForm.get("password")?.touched){
+          <ul>
+            @if(registerForm.get("password")?.hasError("required")){
+              <li>{{ 'register.errors.passwordRequired' | translate }}</li>
+            }
+            @else if(registerForm.get("password")?.hasError("pattern")){
+              <li>{{ 'register.errors.passwordPattern' | translate }}</li>
+            }
+          </ul>
+        }
+
+        <!-- confirm password -->
+        <div class="relative">
+          <input type="password" formControlName="rePassword"
+            placeholder="{{ 'register.rePassword' | translate }}"
+            class="block w-full pt-4 pb-2 px-2" />
+
+          <label>{{ 'register.rePassword' | translate }}</label>
+        </div>
+
+        @if(registerForm.get("rePassword")?.invalid && registerForm.get("rePassword")?.touched){
+          <ul>
+            @if(registerForm.get("rePassword")?.hasError("required")){
+              <li>{{ 'register.errors.rePasswordRequired' | translate }}</li>
+            }
+            @else if(registerForm.get("rePassword")?.hasError("mismatch")){
+              <li>{{ 'register.errors.passwordMismatch' | translate }}</li>
+            }
+          </ul>
+        }
+
+        <!-- buttons -->
+        <button class="bg-blue-700 text-white p-2 rounded">
+          {{ 'register.createAccount' | translate }}
+          @if(loading){
+            <i class="fas fa-spinner animate-spin"></i>
+          }
+        </button>
+
+        <button routerLink="/login" type="button"
+          class="border mt-2 border-blue-600 text-blue-600 rounded-full py-2">
+          {{ 'register.haveAccount' | translate }}
+        </button>
+
+        @if(message){
+          <p class="text-center p-4 text-white bg-red-600 w-1/2 m-auto">
+            {{ message }}
+          </p>
+        }
+
+      </form>
+    </div>
+  </section>
+</main>

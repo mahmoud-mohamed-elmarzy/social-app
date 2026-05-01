@@ -1,0 +1,103 @@
+<main class="bg-gray-200">
+  <section class="flex justify-center items-center min-h-screen">
+    <div class="container bg-white max-w-5xl p-4 rounded-xl border border-sky-200">
+
+      <h1 class="text-2xl">{{ 'login.title' | translate }}</h1>
+      <p class="text-gray-700">{{ 'login.subtitle' | translate }}</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="grid gap-y-4">
+
+        <!-- login -->
+        <div class="relative">
+          <input [class]="{
+            'border-green-700':loginForm.get('login')?.valid,
+            'border-red-700':loginForm.get('login')?.invalid && loginForm.get('login')?.touched
+          }"
+          type="text"
+          id="login"
+          formControlName="login"
+          placeholder="{{ 'login.emailOrUsername' | translate }}"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-sm bg-transparent rounded-base border-1 appearance-none focus:outline-none peer" />
+
+          <label class="absolute text-sm duration-300 transform -translate-y-4 scale-75 top-2 z-10 px-2
+          peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2
+          peer-focus:top-2 peer-focus:scale-75">
+            {{ 'login.emailOrUsername' | translate }}
+          </label>
+        </div>
+
+        @if (loginForm.get("login")?.invalid && loginForm.get("login")?.touched) {
+          <div class="flex p-4 mb-4 text-sm text-red-700 bg-red-100 border border-red-300 rounded">
+            <ul class="list-disc ps-3">
+              @if(loginForm.get("login")?.hasError("required")){
+                <li>{{ 'login.errors.loginRequired' | translate }}</li>
+              }
+              @else if(loginForm.get("login")?.hasError("minlength")){
+                <li>{{ 'login.errors.loginMinLength' | translate }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        <!-- password -->
+        <div class="relative">
+          <input #pass
+            [class]="{
+              'border-green-700':loginForm.get('password')?.valid,
+              'border-red-700':loginForm.get('password')?.invalid && loginForm.get('password')?.touched
+            }"
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="{{ 'login.password' | translate }}"
+            class="block px-2.5 pb-2.5 pt-4 w-full text-sm bg-transparent rounded-base border-1 appearance-none focus:outline-none peer" />
+
+          <label for="password"
+            class="absolute text-sm duration-300 transform -translate-y-4 scale-75 top-2 z-10 px-2
+            peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2
+            peer-focus:top-2 peer-focus:scale-75">
+            {{ 'login.password' | translate }}
+          </label>
+
+          <span (click)="showpassWord(pass)" class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer">
+            <i [class]="pass.type==='password' ? 'fa-eye-slash' : 'fa-eye'" class="fas"></i>
+          </span>
+        </div>
+
+        @if (loginForm.get("password")?.invalid && loginForm.get("password")?.touched) {
+          <div class="flex p-4 mb-4 text-sm text-red-700 bg-red-100 border border-red-300 rounded">
+            <ul class="list-disc ps-3">
+              @if(loginForm.get("password")?.hasError("required")){
+                <li>{{ 'login.errors.passwordRequired' | translate }}</li>
+              }
+              @else if(loginForm.get("password")?.hasError("pattern")){
+                <li>{{ 'login.errors.passwordPattern' | translate }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        <!-- buttons -->
+        <button class="bg-blue-700 text-white p-2 rounded">
+          {{ 'login.loginButton' | translate }}
+          @if(louding){
+            <i class="fas fa-spinner animate-spin"></i>
+          }
+        </button>
+
+        <button routerLink="/register" type="button"
+          class="border mt-2 border-blue-600 text-blue-600 rounded-full py-2">
+          {{ 'login.createAccount' | translate }}
+        </button>
+
+        @if(message){
+          <p class="text-center p-4 text-white bg-red-600 w-1/2 m-auto">
+            {{ message }}
+          </p>
+        }
+
+      </form>
+      <btnLang></btnLang>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,63 @@
+<div class="max-w-4xl mx-auto mt-6 pb-10">
+  <!-- Profile Header -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <!-- Cover Photo -->
+    <div class="h-48 bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 relative">
+      @if(userProfile?.cover) {
+      <img [src]="userProfile?.cover" class="w-full h-full object-cover" alt="Cover">
+      }
+    </div>
+
+    <!-- Profile Info Section -->
+    <div class="px-8 pb-6">
+      <div class="relative flex justify-between items-end -mt-16 mb-4">
+        <!-- Avatar -->
+        <div class="p-1 bg-white rounded-full">
+          <img [src]="userProfile?.photo" class="w-32 h-32 rounded-full border-4 border-white object-cover bg-slate-100"
+            [alt]="userProfile?.name">
+        </div>
+
+ 
+      </div>
+
+      <!-- Name and Identity -->
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-slate-900 capitalize">{{ userProfile?.name }}</h1>
+        <p class="text-slate-500 font-medium">&#64;{{ userProfile?.username }}</p>
+
+        <div class="flex flex-wrap gap-4 mt-3 text-sm text-slate-500">
+          <span class="flex items-center gap-1">
+            <i class="fa-solid fa-envelope"></i> {{ userProfile?.email }}
+          </span>
+          <span class="flex items-center gap-1">
+            <i class="fa-solid fa-cake-candles"></i> Born {{ userProfile?.dateOfBirth | dateFormat }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="flex border-t border-slate-100 pt-6 gap-10">
+        <div class="text-center">
+          <span class="block text-xl font-bold text-slate-800">{{ userProfile?.followingCount }}</span>
+          <span class="text-slate-500 text-xs font-bold uppercase">Following</span>
+        </div>
+        <div class="text-center">
+          <span class="block text-xl font-bold text-slate-800">{{ userProfile?.followersCount }}</span>
+          <span class="text-slate-500 text-xs font-bold uppercase">Followers</span>
+        </div>
+        <div class="text-center">
+          <span class="block text-xl font-bold text-slate-800">{{ userProfile?.bookmarksCount }}</span>
+          <span class="text-slate-500 text-xs font-bold uppercase">Bookmarks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center my-5">
+      <button routerLink="/feed" class="bg-sky p-3 rounded text-white cursor-pointer">back feed</button>
+    </div>
+
+
+  </div>
+
+
+</div>

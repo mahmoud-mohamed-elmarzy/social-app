@@ -1,0 +1,131 @@
+<nav class="bg-neutral-primary fixed top-0 left-0 right-0 z-50  w-full border-b border-default">
+  <div class="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-2">
+    <a class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img src="/assetes/route.png" class="h-8 rounded" alt="Flowbite Logo" />
+      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">Route Posts</span>
+    </a>
+    <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+      <button type="button"
+        class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-neutral-tertiary"
+        id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown"
+        data-dropdown-placement="bottom">
+        <span class="sr-only">Open user menu</span>
+        <img class="w-8 h-8 rounded-full" [src]="img" alt="user photo">
+      </button>
+      <!-- Dropdown menu -->
+      <div class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+        id="user-dropdown">
+        <div class="px-4 py-3 text-sm border-b border-default">
+          <span class="block text-heading font-medium">User Name</span>
+
+        </div>
+        <ul class="p-2 text-sm text-body font-medium" aria-labelledby="user-menu-button">
+          <li>
+            <a routerLink="/change" routerLinkActive="bg-neutral-tertiary-medium"
+              class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+              Setting</a>
+          </li>
+
+          <li>
+            <a (click)="logOut()"
+              class="inline-flex cursor-pointer items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">LogOut</a>
+          </li>
+        </ul>
+      </div>
+      <button data-collapse-toggle="navbar-user" type="button"
+        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+        aria-controls="navbar-user" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+          viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+        </svg>
+      </button>
+    </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-user">
+      <ul
+        class="font-medium flex flex-col p-4 md:p-1.5 mt-4 border border-gray rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0  md:bg-secondColor/50">
+        <li>
+          <a routerLink="/feed" routerLinkActive="bg-white text-mainColor"
+            class="block py-2 px-3   rounded  text-gray-600 md:p-1" aria-current="page"> <i
+              class="fa-regular fa-house"></i> Feed</a>
+        </li>
+        <li>
+          <a routerLink="/myprofile" routerLinkActive="bg-white text-mainColor"
+            class="block py-2 px-3   rounded  text-gray-600 md:p-1" aria-current="page"> <i
+              class="fa-regular fa-user"></i> Profile</a>
+        </li>
+        <li class="relative">
+          <a routerLink="/notification" routerLinkActive="bg-white text-mainColor"
+            class="block py-2 px-3   rounded  text-gray-600 md:p-1" aria-current="page"><i
+              class="fa-regular fa-comment"></i> Notification
+
+
+          </a>
+        </li>
+
+
+        <li>
+          <!-- حاوية الجرس والـ Dropdown -->
+          <div class="relative inline-block" id="notification-wrapper">
+
+            <!-- أيقونة الجرس (الزر) -->
+            <button (click)="toggleNotifications($event)"
+              class="relative p-1 cursor-pointer text-gray-800 hover:text-white bg-gray-400 rounded-full focus:outline-none transition-colors">
+              <i class="fa-solid fa-bell text-xl"></i>
+
+              <!-- عداد الإشعارات -->
+              @if(notiflieListLength > 0) {
+              <span
+                class="absolute top-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white border-2 border-gray-800">
+                {{ notiflieListLength }}
+              </span>
+              }
+            </button>
+
+            <!-- القائمة المنسدلة (Dropdown) -->
+            @if(isDropdownOpen) {
+            <div
+              class="absolute right-0 mt-3 w-80 origin-top-right rounded-xl bg-white py-2 shadow-2 border border-slate-200 z-[999] animate-fade-in">
+
+              <div class="px-4 py-2 border-b border-slate-100 flex justify-between items-center">
+                <span class="font-bold text-slate-900 text-sm">Notifications</span>
+                <button (click)="MarkAllAsReadAll()" class="text-[11px] text-blue-600 hover:underline">
+                  Mark all as read</button>
+              </div>
+
+              <!-- قائمة الإشعارات المصغرة -->
+              <div class="max-h-[350px] overflow-y-auto">
+                @for (item of notificationList; track item._id) {
+                <div (click)="markAsRead(item._id)" [class.bg-blue-50]="!item.isRead"
+                  class="flex items-start gap-3 px-4 py-3 hover:bg-slate-50 cursor-pointer transition-colors border-b border-slate-50 last:border-0">
+                  <img [src]="item.actor.photo" class="w-9 h-9 rounded-full object-cover border border-slate-200">
+                  <div class="flex-1">
+                    <p class="text-[12px] text-slate-800 leading-tight">
+                      <span class="font-bold">{{ item.actor.name }}</span>
+                      commented on your post.
+                    </p>
+                    <span class="text-[10px] text-slate-400">{{ item.createdAt | date:'shortTime' }}</span>
+                  </div>
+                  @if(!item.isRead) {
+                  <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                  }
+                </div>
+                } @empty {
+                <div class="py-10 text-center text-slate-400 text-sm">No new notifications</div>
+                }
+              </div>
+
+              <a routerLink="/notification"
+                class="block text-center py-2 text-xs font-semibold text-blue-600 bg-slate-50 hover:bg-slate-100 mt-1">
+                See all notifications
+              </a>
+            </div>
+            }
+          </div>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
