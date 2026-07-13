@@ -8,80 +8,71 @@
       <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="grid gap-y-4">
 
         <!-- login -->
+        <!-- حقل اسم المستخدم / البريد الإلكتروني -->
         <div class="relative">
           <input [class]="{
-            'border-green-700':loginForm.get('login')?.valid,
-            'border-red-700':loginForm.get('login')?.invalid && loginForm.get('login')?.touched
-          }"
-          type="text"
-          id="login"
-          formControlName="login"
-          placeholder="{{ 'login.emailOrUsername' | translate }}"
-          class="block px-2.5 pb-2.5 pt-4 w-full text-sm bg-transparent rounded-base border-1 appearance-none focus:outline-none peer" />
+      'border-green-700':loginForm.get('login')?.valid,
+      'border-red-700':loginForm.get('login')?.invalid && loginForm.get('login')?.touched
+    }" type="text" id="login" formControlName="login" placeholder=" "
+            class="block px-2.5 pb-2.5 pt-4 w-full text-sm bg-transparent rounded-base border-1 appearance-none focus:outline-none peer" />
 
-          <label class="absolute text-sm duration-300 transform -translate-y-4 scale-75 top-2 z-10 px-2
-          peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2
-          peer-focus:top-2 peer-focus:scale-75">
+          <label for="login" class="absolute text-sm duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 start-1
+    peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2
+    peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4">
             {{ 'login.emailOrUsername' | translate }}
           </label>
         </div>
 
         @if (loginForm.get("login")?.invalid && loginForm.get("login")?.touched) {
-          <div class="flex p-4 mb-4 text-sm text-red-700 bg-red-100 border border-red-300 rounded">
-            <ul class="list-disc ps-3">
-              @if(loginForm.get("login")?.hasError("required")){
-                <li>{{ 'login.errors.loginRequired' | translate }}</li>
-              }
-              @else if(loginForm.get("login")?.hasError("minlength")){
-                <li>{{ 'login.errors.loginMinLength' | translate }}</li>
-              }
-            </ul>
-          </div>
+        <div class="flex p-4 mb-4 text-sm text-red-700 bg-red-100 border border-red-300 rounded">
+          <ul class="list-disc ps-3">
+            @if(loginForm.get("login")?.hasError("required")){
+            <li>{{ 'login.errors.loginRequired' | translate }}</li>
+            }
+            @else if(loginForm.get("login")?.hasError("minlength")){
+            <li>{{ 'login.errors.loginMinLength' | translate }}</li>
+            }
+          </ul>
+        </div>
         }
 
-        <!-- password -->
+        <!-- حقل كلمة المرور -->
         <div class="relative">
-          <input #pass
-            [class]="{
-              'border-green-700':loginForm.get('password')?.valid,
-              'border-red-700':loginForm.get('password')?.invalid && loginForm.get('password')?.touched
-            }"
-            type="password"
-            id="password"
-            formControlName="password"
-            placeholder="{{ 'login.password' | translate }}"
+          <input #pass [class]="{
+      'border-green-700':loginForm.get('password')?.valid,
+      'border-red-700':loginForm.get('password')?.invalid && loginForm.get('password')?.touched
+    }" type="password" id="password" formControlName="password" placeholder=" "
             class="block px-2.5 pb-2.5 pt-4 w-full text-sm bg-transparent rounded-base border-1 appearance-none focus:outline-none peer" />
 
-          <label for="password"
-            class="absolute text-sm duration-300 transform -translate-y-4 scale-75 top-2 z-10 px-2
-            peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2
-            peer-focus:top-2 peer-focus:scale-75">
+          <label for="password" class="absolute text-sm duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 start-1
+    peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2
+    peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4">
             {{ 'login.password' | translate }}
           </label>
 
-          <span (click)="showpassWord(pass)" class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer">
+          <span (click)="showpassWord(pass)" class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer z-20">
             <i [class]="pass.type==='password' ? 'fa-eye-slash' : 'fa-eye'" class="fas"></i>
           </span>
         </div>
 
         @if (loginForm.get("password")?.invalid && loginForm.get("password")?.touched) {
-          <div class="flex p-4 mb-4 text-sm text-red-700 bg-red-100 border border-red-300 rounded">
-            <ul class="list-disc ps-3">
-              @if(loginForm.get("password")?.hasError("required")){
-                <li>{{ 'login.errors.passwordRequired' | translate }}</li>
-              }
-              @else if(loginForm.get("password")?.hasError("pattern")){
-                <li>{{ 'login.errors.passwordPattern' | translate }}</li>
-              }
-            </ul>
-          </div>
+        <div class="flex p-4 mb-4 text-sm text-red-700 bg-red-100 border border-red-300 rounded">
+          <ul class="list-disc ps-3">
+            @if(loginForm.get("password")?.hasError("required")){
+            <li>{{ 'login.errors.passwordRequired' | translate }}</li>
+            }
+            @else if(loginForm.get("password")?.hasError("pattern")){
+            <li>{{ 'login.errors.passwordPattern' | translate }}</li>
+            }
+          </ul>
+        </div>
         }
 
         <!-- buttons -->
         <button class="bg-blue-700 text-white p-2 rounded">
           {{ 'login.loginButton' | translate }}
           @if(louding){
-            <i class="fas fa-spinner animate-spin"></i>
+          <i class="fas fa-spinner animate-spin"></i>
           }
         </button>
 
@@ -91,9 +82,9 @@
         </button>
 
         @if(message){
-          <p class="text-center p-4 text-white bg-red-600 w-1/2 m-auto">
-            {{ message }}
-          </p>
+        <p class="text-center p-4 text-white bg-red-600 w-1/2 m-auto">
+          {{ message }}
+        </p>
         }
 
       </form>

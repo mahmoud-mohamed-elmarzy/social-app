@@ -30,7 +30,7 @@ export class RegisterComponent {
       gender: new FormControl('male', Validators.required),
       password: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/),
+        Validators.pattern(/^(?=(?:.*[0-9]){3,})(?=.*[$#@&*!%?])[A-Z][a-zA-Z]{2}.*$/),
       ]),
       rePassword: new FormControl('', Validators.required),
     },
